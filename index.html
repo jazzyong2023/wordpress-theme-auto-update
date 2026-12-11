@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+<title>深圳市湖南安仁商会</title>
+
+<meta name="description" content="深圳市湖南安仁商会官方网站，连接乡情、赋能企业、促进合作发展。">
+<meta name="keywords" content="深圳市湖南安仁商会,深圳商会,湖南商会,安仁商会,企业商会">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<style>
+:root{
+    --primary:#a51d2d;
+    --primary-dark:#7f1422;
+    --gold:#d4a64f;
+    --text:#222;
+    --gray:#666;
+    --light:#f7f7f7;
+    --white:#fff;
+    --shadow:0 10px 30px rgba(0,0,0,.08);
+    --radius:16px;
+    --max-width:1280px;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:
+    "PingFang SC",
+    "Microsoft YaHei",
+    sans-serif;
+    color:var(--text);
+    background:#fff;
+    line-height:1.7;
+}
+
+img{
+    max-width:100%;
+    display:block;
+}
+
+a{
+    text-decoration:none;
+    color:inherit;
+}
+
+ul{
+    list-style:none;
+}
+
+.container{
+    width:92%;
+    max-width:var(--max-width);
+    margin:auto;
+}
+
+/* ===== TOP BAR ===== */
+.topbar{
+    background:#111;
+    color:#ddd;
+    font-size:14px;
+}
+
+.topbar-inner{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:10px 0;
+    flex-wrap:wrap;
+    gap:10px;
+}
+
+/* ===== HEADER ===== */
+.header{
+    position:sticky;
+    top:0;
+    z-index:999;
+    background:rgba(255,255,255,.95);
+    backdrop-filter:blur(12px);
+    box-shadow:0 1px 10px rgba(0,0,0,.05);
+}
+
+.header-inner{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    height:82px;
+}
+
+/* ===== LOGO (ONLY MODIFIED PART) ===== */
+.logo{
+    display:flex;
+    align-items:center;
+    gap:14px;
+}
+
+.logo-image{
+    width:54px;
+    height:54px;
+    border-radius:10px;
+    overflow:hidden;
+    background:#f3f3f3;
+    border:1px solid #e6e6e6;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.logo-image img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+.logo-placeholder{
+    font-size:11px;
+    color:#999;
+    text-align:center;
+    line-height:1.2;
+}
+
+.logo-text h1{
+    font-size:24px;
+    color:var(--primary);
+    line-height:1.2;
+}
+
+.logo-text p{
+    font-size:13px;
+    color:#888;
+}
+
+/* ===== NAV ===== */
+.nav{
+    display:flex;
+    gap:36px;
+}
+
+.nav a{
+    font-size:16px;
+    font-weight:600;
+    position:relative;
+    transition:.3s;
+}
+
+.nav a:hover{
+    color:var(--primary);
+}
+
+.nav a::after{
+    content:"";
+    position:absolute;
+    left:0;
+    bottom:-8px;
+    width:0;
+    height:2px;
+    background:var(--primary);
+    transition:.3s;
+}
+
+.nav a:hover::after{
+    width:100%;
+}
+
+.mobile-btn{
+    display:none;
+    flex-direction:column;
+    gap:5px;
+    cursor:pointer;
+}
+
+.mobile-btn span{
+    width:26px;
+    height:3px;
+    background:#333;
+    border-radius:3px;
+}
+
+/* ===== HERO ===== */
+.hero{
+    position:relative;
+    min-height:720px;
+    display:flex;
+    align-items:center;
+    overflow:hidden;
+    background:
+    linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,.45)),
+    url('https://images.unsplash.com/photo-1514565131-fce0801e5785?q=80&w=1600&auto=format&fit=crop') center/cover;
+}
+
+.hero-content{
+    position:relative;
+    z-index:2;
+    color:#fff;
+    max-width:760px;
+}
+
+.hero-subtitle{
+    display:inline-block;
+    background:rgba(255,255,255,.12);
+    border:1px solid rgba(255,255,255,.2);
+    padding:10px 18px;
+    border-radius:999px;
+    margin-bottom:24px;
+    font-size:14px;
+    backdrop-filter:blur(8px);
+}
+
+.hero h2{
+    font-size:62px;
+    line-height:1.2;
+    margin-bottom:24px;
+    font-weight:800;
+}
+
+.hero p{
+    font-size:19px;
+    color:#f2f2f2;
+    margin-bottom:36px;
+}
+
+.hero-buttons{
+    display:flex;
+    gap:18px;
+    flex-wrap:wrap;
+}
+
+.btn{
+    padding:16px 34px;
+    border-radius:999px;
+    font-size:16px;
+    font-weight:700;
+    transition:.3s;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.btn-primary{
+    background:var(--primary);
+    color:#fff;
+}
+
+.btn-primary:hover{
+    background:var(--primary-dark);
+    transform:translateY(-2px);
+}
+
+.btn-outline{
+    border:1px solid rgba(255,255,255,.45);
+    color:#fff;
+}
+
+.btn-outline:hover{
+    background:#fff;
+    color:#111;
+}
+
+/* ===== STATS ===== */
+.stats{
+    margin-top:-70px;
+    position:relative;
+    z-index:10;
+}
+
+.stats-grid{
+    background:#fff;
+    border-radius:24px;
+    box-shadow:var(--shadow);
+    padding:40px;
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:30px;
+}
+
+.stat-item{
+    text-align:center;
+}
+
+.stat-item h3{
+    font-size:42px;
+    color:var(--primary);
+}
+
+.stat-item p{
+    color:#666;
+    font-size:15px;
+}
+
+/* ===== SECTION ===== */
+.section{
+    padding:100px 0;
+}
+
+.section-title{
+    text-align:center;
+    margin-bottom:60px;
+}
+
+.section-title span{
+    color:var(--primary);
+    font-weight:700;
+    letter-spacing:1px;
+}
+
+.section-title h2{
+    font-size:42px;
+    margin-top:10px;
+}
+
+.section-title p{
+    color:#777;
+    margin-top:16px;
+}
+
+/* ===== ABOUT ===== */
+.about-grid{
+    display:grid;
+    grid-template-columns:1.1fr .9fr;
+    gap:60px;
+    align-items:center;
+}
+
+.about-image{
+    position:relative;
+}
+
+.about-image img{
+    border-radius:24px;
+    box-shadow:var(--shadow);
+}
+
+.about-card{
+    position:absolute;
+    right:-30px;
+    bottom:-30px;
+    background:#fff;
+    padding:28px;
+    border-radius:20px;
+    box-shadow:var(--shadow);
+    width:260px;
+}
+
+.about-card h4{
+    color:var(--primary);
+    font-size:32px;
+}
+
+.about-content h3{
+    font-size:38px;
+    margin-bottom:24px;
+}
+
+.about-content p{
+    color:#555;
+    margin-bottom:18px;
+}
+
+.about-list{
+    margin-top:24px;
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:18px;
+}
+
+.about-list li{
+    background:#fafafa;
+    padding:16px;
+    border-radius:12px;
+    font-weight:600;
+}
+
+/* ===== SERVICES ===== */
+.services{
+    background:var(--light);
+}
+
+.services-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:28px;
+}
+
+.service-card{
+    background:#fff;
+    padding:36px 28px;
+    border-radius:20px;
+    transition:.35s;
+    box-shadow:0 5px 18px rgba(0,0,0,.04);
+}
+
+.service-card:hover{
+    transform:translateY(-10px);
+    box-shadow:var(--shadow);
+}
+
+.service-icon{
+    width:72px;
+    height:72px;
+    border-radius:18px;
+    background:rgba(165,29,45,.08);
+    color:var(--primary);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:32px;
+    margin-bottom:24px;
+}
+
+.service-card h3{
+    margin-bottom:14px;
+    font-size:22px;
+}
+
+.service-card p{
+    color:#666;
+    font-size:15px;
+}
+
+/* ===== NEWS ===== */
+.news-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:30px;
+}
+
+.news-card{
+    border-radius:20px;
+    overflow:hidden;
+    background:#fff;
+    box-shadow:0 6px 18px rgba(0,0,0,.06);
+    transition:.3s;
+}
+
+.news-card:hover{
+    transform:translateY(-6px);
+}
+
+.news-image{
+    height:240px;
+    overflow:hidden;
+}
+
+.news-image img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    transition:.5s;
+}
+
+.news-card:hover img{
+    transform:scale(1.06);
+}
+
+.news-content{
+    padding:28px;
+}
+
+.news-date{
+    color:var(--primary);
+    font-size:14px;
+    font-weight:700;
+    margin-bottom:10px;
+}
+
+.news-content h3{
+    font-size:22px;
+    margin-bottom:12px;
+}
+
+.news-content p{
+    color:#666;
+    font-size:15px;
+}
+
+/* ===== CTA ===== */
+.cta{
+    background:
+    linear-gradient(rgba(0,0,0,.7),rgba(0,0,0,.7)),
+    url('https://images.unsplash.com/photo-1521737604893-d14cc237f11d?q=80&w=1600&auto=format&fit=crop') center/cover;
+    color:#fff;
+    text-align:center;
+    padding:120px 0;
+}
+
+.cta h2{
+    font-size:48px;
+    margin-bottom:20px;
+}
+
+.cta p{
+    max-width:760px;
+    margin:auto;
+    margin-bottom:34px;
+    color:#ddd;
+}
+
+/* ===== FOOTER ===== */
+.footer{
+    background:#111;
+    color:#bbb;
+    padding-top:80px;
+}
+
+.footer-grid{
+    display:grid;
+    grid-template-columns:2fr 1fr 1fr 1.5fr;
+    gap:50px;
+    padding-bottom:60px;
+}
+
+.footer h3{
+    color:#fff;
+    margin-bottom:24px;
+    font-size:20px;
+}
+
+.footer p,
+.footer li{
+    color:#bbb;
+    margin-bottom:12px;
+    font-size:15px;
+}
+
+.footer-bottom{
+    border-top:1px solid rgba(255,255,255,.08);
+    padding:24px 0;
+    text-align:center;
+    font-size:14px;
+    color:#888;
+}
+
+/* ===== FLOAT ===== */
+.float-contact{
+    position:fixed;
+    right:24px;
+    bottom:24px;
+    z-index:1000;
+}
+
+.float-btn{
+    width:62px;
+    height:62px;
+    border-radius:50%;
+    background:var(--primary);
+    color:#fff;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:28px;
+    box-shadow:0 10px 30px rgba(165,29,45,.35);
+    cursor:pointer;
+    transition:.3s;
+}
+
+.float-btn:hover{
+    transform:translateY(-5px);
+}
+
+/* ===== MOBILE ===== */
+@media(max-width:1100px){
+
+    .services-grid{ grid-template-columns:repeat(2,1fr); }
+    .news-grid{ grid-template-columns:1fr; }
+    .about-grid{ grid-template-columns:1fr; }
+    .footer-grid{ grid-template-columns:1fr 1fr; }
+}
+
+@media(max-width:768px){
+
+    .nav{
+        position:absolute;
+        top:82px;
+        left:0;
+        width:100%;
+        background:#fff;
+        flex-direction:column;
+        padding:30px;
+        display:none;
+        box-shadow:0 10px 20px rgba(0,0,0,.08);
+    }
+
+    .nav.active{ display:flex; }
+    .mobile-btn{ display:flex; }
+
+    .hero{ min-height:620px; }
+    .hero h2{ font-size:40px; }
+    .hero p{ font-size:16px; }
+
+    .stats-grid{ grid-template-columns:1fr 1fr; }
+    .services-grid{ grid-template-columns:1fr; }
+    .footer-grid{ grid-template-columns:1fr; }
+
+    .section{ padding:70px 0; }
+    .section-title h2{ font-size:32px; }
+    .about-content h3{ font-size:30px; }
+    .cta h2{ font-size:34px; }
+    .about-list{ grid-template-columns:1fr; }
+}
+
+@media(max-width:500px){
+
+    .hero h2{ font-size:32px; }
+    .stats-grid{ grid-template-columns:1fr; }
+    .logo-text h1{ font-size:20px; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+    <div class="container topbar-inner">
+        <div>欢迎访问深圳市湖南安仁商会官方网站</div>
+        <div>服务热线：0755-86539456 ｜ 邮箱：service@hnarccsz.com</div>
+    </div>
+</div>
+
+<!-- HEADER -->
+<header class="header">
+    <div class="container header-inner">
+
+        <a href="#" class="logo">
+
+            <!-- LOGO（已改为图片结构） -->
+            <div class="logo-image">
+
+                <!-- 替换真实logo -->
+                 <img src="logo.png" alt="深圳市湖南安仁商会"> 
+
+                
+
+            </div>
+
+            <div class="logo-text">
+                <h1>深圳市湖南安仁商会</h1>
+                <p>Shenzhen Hunan Anren Chamber of Commerce</p>
+            </div>
+
+        </a>
+
+        <nav class="nav" id="nav">
+            <a href="#">首页</a>
+            <a href="#about">商会介绍</a>
+            <a href="#services">会员服务</a>
+            <a href="#news">商会动态</a>
+            <a href="#">会员企业</a>
+            <a href="#">联系我们</a>
+        </nav>
+
+        <div class="mobile-btn" id="mobileBtn">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+
+    </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="container">
+
+        <div class="hero-content">
+
+            <div class="hero-subtitle">
+                连接乡情 · 共谋发展 · 合作共赢
+            </div>
+
+            <h2>
+                汇聚安仁力量<br>
+                共筑湾区未来
+            </h2>
+
+            <p>
+                深圳市湖南安仁商会致力于搭建资源共享、合作交流、
+                企业服务与乡贤联络平台，助力会员企业高质量发展，
+                推动深圳与湖南安仁两地经济文化交流。
+            </p>
+
+            <div class="hero-buttons">
+                <a href="#" class="btn btn-primary">申请加入商会</a>
+                <a href="#" class="btn btn-outline">了解商会章程</a>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+<!-- STATS -->
+<section class="stats">
+    <div class="container">
+
+        <div class="stats-grid">
+
+            <div class="stat-item">
+                <h3 data-count="300">0</h3>
+                <p>会员企业</p>
+            </div>
+
+            <div class="stat-item">
+                <h3 data-count="18">0</h3>
+                <p>行业委员会</p>
+            </div>
+
+            <div class="stat-item">
+                <h3 data-count="120">0</h3>
+                <p>年度活动</p>
+            </div>
+
+            <div class="stat-item">
+                <h3 data-count="10">0</h3>
+                <p>成立年限</p>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+<!-- ABOUT -->
+<section class="section" id="about">
+    <div class="container">
+
+        <div class="section-title">
+            <span>ABOUT US</span>
+            <h2>商会简介</h2>
+            <p>打造具有影响力的现代化品牌商会平台</p>
+        </div>
+
+        <div class="about-grid">
+
+            <div class="about-image">
+                <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?q=80&w=1200&auto=format&fit=crop" alt="">
+                
+                <div class="about-card">
+                    <h4>2016</h4>
+                    <p>深圳市湖南安仁商会正式成立</p>
+                </div>
+            </div>
+
+            <div class="about-content">
+
+                <h3>服务会员企业<br>促进区域协同发展</h3>
+
+                <p>深圳市湖南安仁商会致力于打造高质量企业交流平台。</p>
+
+                <p>推动资源共享、产业合作与企业成长。</p>
+
+                <ul class="about-list">
+                    <li>✓ 政企资源对接</li>
+                    <li>✓ 商务合作交流</li>
+                    <li>✓ 品牌推广服务</li>
+                    <li>✓ 企业赋能培训</li>
+                </ul>
+
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+<!-- SERVICES -->
+<section class="section services">
+    <div class="container">
+
+        <div class="services-grid">
+
+            <div class="service-card">商务合作</div>
+            <div class="service-card">企业发展</div>
+            <div class="service-card">政企桥梁</div>
+            <div class="service-card">培训服务</div>
+
+        </div>
+
+    </div>
+</section>
+
+<!-- NEWS -->
+<section class="section">
+    <div class="container">
+
+        <div class="news-grid">
+
+            <div class="news-card">
+                <div class="news-image">
+                    <img src="https://images.unsplash.com/photo-1515169067868-5387ec356754">
+                </div>
+                <div class="news-content">商会活动报道</div>
+            </div>
+
+            <div class="news-card">
+                <div class="news-image">
+                    <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f">
+                </div>
+                <div class="news-content">企业交流会议</div>
+            </div>
+
+            <div class="news-card">
+                <div class="news-image">
+                    <img src="https://images.unsplash.com/photo-1552664730-d307ca884978">
+                </div>
+                <div class="news-content">会员走访</div>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+    <div class="container">
+
+        <h2>携手同行 · 共创未来</h2>
+        <p>加入深圳市湖南安仁商会，共享资源与发展机遇</p>
+
+        <a href="#" class="btn btn-primary">立即加入</a>
+
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+    <div class="container">
+        © 2026 深圳市湖南安仁商会 版权所有
+    </div>
+</footer>
+
+<!-- FLOAT -->
+<div class="float-contact">
+    <div class="float-btn" id="backTop">↑</div>
+</div>
+
+<script>
+const mobileBtn=document.getElementById('mobileBtn');
+const nav=document.getElementById('nav');
+
+mobileBtn.addEventListener('click',()=>{
+    nav.classList.toggle('active');
+});
+
+const counters=document.querySelectorAll('[data-count]');
+let started=false;
+
+window.addEventListener('scroll',()=>{
+    const stats=document.querySelector('.stats');
+    if(!started && window.scrollY>stats.offsetTop-500){
+        counters.forEach(c=>{
+            let t=+c.dataset.count;
+            let cur=0;
+            let step=t/60;
+            const update=()=>{
+                cur+=step;
+                if(cur<t){
+                    c.innerText=Math.floor(cur);
+                    requestAnimationFrame(update);
+                }else{
+                    c.innerText=t+"+";
+                }
+            };
+            update();
+        });
+        started=true;
+    }
+});
+
+document.getElementById('backTop').onclick=()=>{
+    window.scrollTo({top:0,behavior:'smooth'});
+};
+</script>
+
+</body>
+</html>
